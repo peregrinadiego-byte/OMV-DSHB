@@ -212,7 +212,7 @@
   <script>
     const DEFAULTS = {
       ombUrl: "http://100.102.68.26/",
-      statusUrl: "http://100.102.68.26:8080/status.json",
+      statusUrl: "http://100.102.68.26:8088/status.json",
       token: ""
     };
 
@@ -257,7 +257,7 @@
 
     function loadTodos() {
       const saved = JSON.parse(localStorage.getItem("omb_hub_todos") || "null") || [
-        { id: 1, text: "Verificar status.json en 100.102.68.26:8080", done: false },
+        { id: 1, text: "Verificar status.json en 100.102.68.26:8088", done: false },
         { id: 2, text: "Probar widget de Scriptable en iPhone 16", done: true }
       ];
       const list = document.getElementById("todoList");

@@ -2,12 +2,22 @@
 
 ## Opción A: Ejecución directa con `systemd` (sin Docker, cero `pip`)
 
+En OpenMediaVault (Debian mínimo), `git` no viene preinstalado por defecto. Instala `git` y `nano` primero:
+
 ```bash
+sudo apt-get update && sudo apt-get install -y git nano
 sudo git clone https://github.com/peregrinadiego-byte/OMV-DSHB.git /opt/omv-hub
 cd /opt/omv-hub
-cp .env.example .env
-nano .env
+sudo cp .env.example .env
+sudo nano .env
 ```
+
+> **Alternativa sin instalar `git`** (usando `curl` + `tar`):
+> ```bash
+> sudo mkdir -p /opt/omv-hub
+> curl -fsSL https://github.com/peregrinadiego-byte/OMV-DSHB/archive/refs/heads/main.tar.gz | sudo tar -xz --strip-components=1 -C /opt/omv-hub
+> cd /opt/omv-hub && sudo cp .env.example .env && sudo nano .env
+> ```
 
 Instala el servicio:
 ```bash

@@ -3,29 +3,64 @@
 // OMV-HUB Home Screen Widget (Small / Medium / Large)
 
 (async () => {
-  const DEFAULT_URL = "http://100.102.68.26:8088";
+  const DEFAULT_URL = "https://hp-nas.tailb16fd4.ts.net:8443";
   const DEFAULT_TOKEN = "";
 
-  function loadConfig() {
-    let url = DEFAULT_URL;
-    let token = DEFAULT_TOKEN;
+  function loadLocalConfig() {
     try {
-      if (Keychain.contains("OMV_HUB_URL")) url = Keychain.get("OMV_HUB_URL");
-      if (Keychain.contains("OMV_HUB_TOKEN")) token = Keychain.get("OMV_HUB_TOKEN");
+      const fm = FileManager.local();
+      const path = fm.joinPath(fm.documentsDirectory(), "omv-hub-config.json");
+      if (fm.fileExists(path)) {
+        return JSON.parse(fm.readString(path));
+      }
     } catch (_) {}
+    return {};
+  }
+
+  function loadConfig() {
+    const fileCfg = loadLocalConfig();
+    let url = fileCfg.url || DEFAULT_URL;
+    let token = fileCfg.token || DEFAULT_TOKEN;
+
+    try {
+      if (Keychain.contains("OMV_HUB_URL")) url = Keychain.get("OMV_HUB_URL") || url;
+      if (Keychain.contains("OMV_HUB_TOKEN")) token = Keychain.get("OMV_HUB_TOKEN") || token;
+    } catch (_) {}
+
     if (args.widgetParameter) {
-      const parts = String(args.widgetParameter).split("|");
-      if (parts[0]) url = parts[0].trim();
-      if (parts[1]) token = parts[1].trim();
+      const raw = String(args.widgetParameter).trim();
+      if (raw.includes("|")) {
+        const parts = raw.split("|");
+        if (parts[0]) url = parts[0].trim();
+        if (parts[1]) token = parts[1].trim();
+      } else if (raw.startsWith("http://") || raw.startsWith("https://")) {
+        url = raw;
+      } else if (raw) {
+        token = raw;
+      }
     }
-    return { url: url.replace(/\/+$/, ""), token };
+
+    return { url: url.replace(/\/+$/, ""), token: String(token || "").trim() };
   }
 
   async function fetchHub(cfg) {
     const req = new Request(`${cfg.url}/api/hub`);
-    req.timeoutInterval = 8;
-    if (cfg.token) req.headers = { "X-Hub-Token": cfg.token };
-    return await req.loadJSON();
+    req.timeoutInterval = 10;
+    if (cfg.token) {
+      req.headers = {
+        "X-Hub-Token": cfg.token,
+        "Authorization": `Bearer ${cfg.token}`,
+      };
+    }
+    const data = await req.loadJSON();
+    const status = req.response && req.response.statusCode ? req.response.statusCode : 200;
+    if (status === 401 || (data && data.error === "Unauthorized")) {
+      throw new Error("HTTP 401 · Token inválido o faltante");
+    }
+    if (status >= 400 || (data && data.error) || !data || !data.omv) {
+      throw new Error(`HTTP ${status} · ${data && data.error ? data.error : "Respuesta inválida"}`);
+    }
+    return data;
   }
 
   function addMetric(stack, label, value, colorHex) {
@@ -120,13 +155,14 @@
       });
     }
   } catch (err) {
-    const t = w.addText("OMV Hub · Sin conexión");
+    const t = w.addText("OMV Hub · Error");
     t.font = Font.boldSystemFont(13);
     t.textColor = new Color("#f85149");
     w.addSpacer(6);
-    const sub = w.addText(`Verifica Tailscale y URL:\n${cfg.url}`);
+    const sub = w.addText(`${String(err.message || err)}\n${cfg.url}`);
     sub.font = Font.regularSystemFont(11);
     sub.textColor = new Color("#8b949e");
+    sub.lineLimit = 4;
   }
 
   if (config.runsInWidget) {

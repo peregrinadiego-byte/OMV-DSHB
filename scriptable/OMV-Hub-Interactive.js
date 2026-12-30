@@ -3,16 +3,34 @@
 // OMV-HUB Interactive Controller (Dot / Grokbot-style in-app menu)
 
 (async () => {
-  const DEFAULT_URL = "http://100.102.68.26:8088";
+  const DEFAULT_URL = "https://hp-nas.tailb16fd4.ts.net:8443";
+
+  function loadLocalConfig() {
+    try {
+      const fm = FileManager.local();
+      const path = fm.joinPath(fm.documentsDirectory(), "omv-hub-config.json");
+      if (fm.fileExists(path)) return JSON.parse(fm.readString(path));
+    } catch (_) {}
+    return {};
+  }
+
+  function saveLocalConfig(url, token) {
+    try {
+      const fm = FileManager.local();
+      const path = fm.joinPath(fm.documentsDirectory(), "omv-hub-config.json");
+      fm.writeString(path, JSON.stringify({ url, token }, null, 2));
+    } catch (_) {}
+  }
 
   function getCfg() {
-    let url = DEFAULT_URL;
-    let token = "";
+    const fileCfg = loadLocalConfig();
+    let url = fileCfg.url || DEFAULT_URL;
+    let token = fileCfg.token || "";
     try {
-      if (Keychain.contains("OMV_HUB_URL")) url = Keychain.get("OMV_HUB_URL");
-      if (Keychain.contains("OMV_HUB_TOKEN")) token = Keychain.get("OMV_HUB_TOKEN");
+      if (Keychain.contains("OMV_HUB_URL")) url = Keychain.get("OMV_HUB_URL") || url;
+      if (Keychain.contains("OMV_HUB_TOKEN")) token = Keychain.get("OMV_HUB_TOKEN") || token;
     } catch (_) {}
-    return { url: url.replace(/\/+$/, ""), token };
+    return { url: url.replace(/\/+$/, ""), token: String(token || "").trim() };
   }
 
   async function api(cfg, path, method = "GET", body = null) {
@@ -20,13 +38,24 @@
     req.method = method;
     req.timeoutInterval = 10;
     const headers = {};
-    if (cfg.token) headers["X-Hub-Token"] = cfg.token;
+    if (cfg.token) {
+      headers["X-Hub-Token"] = cfg.token;
+      headers["Authorization"] = `Bearer ${cfg.token}`;
+    }
     if (body) {
       headers["Content-Type"] = "application/json";
       req.body = JSON.stringify(body);
     }
     req.headers = headers;
-    return await req.loadJSON();
+    const data = await req.loadJSON();
+    const status = req.response && req.response.statusCode ? req.response.statusCode : 200;
+    if (status === 401 || (data && data.error === "Unauthorized")) {
+      throw new Error("HTTP 401 · Token inválido o faltante (revisa ⚙️ Configurar URL / Token)");
+    }
+    if (status >= 400 || (data && data.error)) {
+      throw new Error(`HTTP ${status} · ${data && data.error ? data.error : "Error de servidor"}`);
+    }
+    return data;
   }
 
   async function promptText(title, placeholder, initial = "") {
@@ -94,16 +123,19 @@
         : "Sin correos recientes o IMAP no configurado.";
       await showMsg(`Correos (${mail.unreadCount || 0} sin leer)`, body);
     } else if (choice === 5) {
-      const newUrl = await promptText("URL del Hub", "https://omv-server.ts.net", cfg.url);
-      if (newUrl) Keychain.set("OMV_HUB_URL", newUrl);
-      const newTok = await promptText("Token API (opcional)", "X-Hub-Token", cfg.token);
-      if (newTok !== null) Keychain.set("OMV_HUB_TOKEN", newTok);
-      await showMsg("Configuración guardada", "Se actualizó Keychain correctamente.");
+      const newUrl = await promptText("URL del Hub", "https://hp-nas.tailb16fd4.ts.net:8443", cfg.url);
+      const finalUrl = (newUrl || cfg.url).replace(/\/+$/, "");
+      if (newUrl) Keychain.set("OMV_HUB_URL", finalUrl);
+      const newTok = await promptText("Token API (8 caracteres)", "X-Hub-Token", cfg.token);
+      const finalTok = newTok !== null ? newTok.trim() : cfg.token;
+      if (newTok !== null) Keychain.set("OMV_HUB_TOKEN", finalTok);
+      saveLocalConfig(finalUrl, finalTok);
+      await showMsg("Configuración guardada", "Se guardó en Keychain y archivo local para widgets.");
     } else if (choice === 6) {
       Safari.open(cfg.url);
     }
   } catch (err) {
-    await showMsg("Error de conexión", String(err));
+    await showMsg("Error de conexión", String(err.message || err));
   }
 
   Script.complete();

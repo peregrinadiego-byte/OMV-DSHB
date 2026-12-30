@@ -1,0 +1,10 @@
+{
+  "name": "OMV Hub · Centro Inteligente",
+  "short_name": "OMV Hub",
+  "description": "Dashboard multiplataforma para OpenMediaVault, correos, pendientes, recordatorios y gestores.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
+  "lang": "es-MX"
+}

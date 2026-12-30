@@ -3,314 +3,177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-title" content="OMB Hub" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OMV Hub" />
   <meta name="theme-color" content="#0b0e13" />
-  <title>OMB Hub · iPhone 16</title>
-  <style>
-    :root {
-      --bg: #0b0e13;
-      --surface: #121720;
-      --surface-2: #181f2b;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f0f6fc;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --ok: #3fb950;
-      --warn: #d29922;
-      --bad: #f85149;
-      --purple: #a371f7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px 14px 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 10px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      font-size: 12px; font-weight: 600; color: var(--text);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
-    .dot.ok { background: var(--ok); }
-    .dot.bad { background: var(--bad); }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-    }
-    .hero {
-      background: linear-gradient(160deg, #151e2c 0%, #10151d 100%);
-      border-color: rgba(88, 166, 255, 0.25);
-    }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .metric {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-    .metric .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .metric .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
-    .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    button, a.btn {
-      appearance: none; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; font-size: 13px; font-weight: 600;
-      color: var(--text); background: var(--surface-2); text-decoration: none;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    a.primary { background: var(--accent); color: #06101c; border-color: transparent; flex: 1; }
-    h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .service {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 11px;
-    }
-    .service .name { font-size: 13px; font-weight: 600; }
-    .service .state { font-size: 11px; color: var(--muted); margin-top: 4px; }
-    .list { display: flex; flex-direction: column; gap: 8px; }
-    .item {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; font-size: 13px;
-    }
-    .item.done span { text-decoration: line-through; color: var(--muted); }
-    .tag { margin-left: auto; font-size: 11px; color: var(--accent); }
-    .progress-wrap { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
-    .progress-bar { height: 100%; width: 0%; background: var(--ok); transition: width 0.25s ease; }
-    .todo-form { display: flex; gap: 8px; margin-top: 8px; }
-    input {
-      flex: 1; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px;
-    }
-    dialog {
-      width: min(420px, 92vw); border: 1px solid var(--border); border-radius: 18px;
-      background: var(--surface); color: var(--text); padding: 16px;
-    }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
-    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-    .field label { font-size: 12px; color: var(--muted); }
-  </style>
+  <title>OMV Hub · Centro Inteligente</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./assets/app.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>
-        <div class="title">OMB Hub</div>
-        <div class="sub" id="clock">Cargando...</div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb" aria-hidden="true"></div>
+        <div>
+          <div class="title">OMV Hub</div>
+          <div class="sub" id="clock">Cargando hora…</div>
+        </div>
       </div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button class="pill" id="tsPill" type="button" title="Estado Tailscale">
-          <span class="dot" id="tsDot"></span>
-          <span id="tsText">Tailscale</span>
-        </button>
-        <button type="button" id="openSettings">Ajustes</button>
+      <div class="topbar-actions">
+        <span class="pill" id="tsPill"><span class="dot" id="tsDot"></span><span id="tsText">TS …</span></span>
+        <span class="pill subtle" id="modeBadge">CONECTANDO</span>
+        <button class="icon-btn" id="refreshBtn" title="Actualizar" aria-label="Actualizar">↻</button>
+        <button class="icon-btn" id="openSettings" title="Configuración" aria-label="Configuración">⚙</button>
       </div>
+    </header>
+
+    <div class="banner hidden" id="mixedBanner">
+      <span><strong>Modo Demo activo:</strong> GitHub Pages usa HTTPS y no puede consultar una URL <code>http://</code> por Mixed Content. Activa <code>tailscale serve --bg 8088</code> en tu OMV o abre el Hub directo en tu red Tailscale.</span>
+      <button class="btn-xs" id="dismissBanner">Entendido</button>
     </div>
 
-    <section class="card hero">
-      <div class="row">
-        <div>
-          <div class="sub">Servidor principal</div>
-          <div style="font-size:16px;font-weight:700;" id="ombTitle">OpenMediaVault (OMB)</div>
-        </div>
-        <span class="pill" id="sourceTag">SIMULADO</span>
-      </div>
-      <div class="metrics">
-        <div class="metric"><div class="k">CPU</div><div class="v" id="mCpu">--</div></div>
-        <div class="metric"><div class="k">RAM</div><div class="v" id="mRam">--</div></div>
-        <div class="metric"><div class="k">Disco</div><div class="v" id="mDisk">--</div></div>
-      </div>
-      <div class="actions">
-        <a class="btn primary" id="ombLink" href="http://100.102.68.26/" target="_blank" rel="noopener">Abrir OMB</a>
-        <button type="button" id="refreshBtn">Actualizar</button>
-      </div>
-    </section>
+    <main class="bento">
+      <!-- Column 1: OMV Server Telemetry -->
+      <section class="col">
+        <article class="card hero">
+          <div class="card-head">
+            <div>
+              <h2>Servidor OMV</h2>
+              <div class="sub" id="omvHost">omv-server</div>
+            </div>
+            <a class="btn primary btn-sm" id="ombLink" href="http://100.102.68.26/" target="_blank" rel="noopener">Abrir OMV ↗</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="k">CPU</div><div class="v" id="mCpu">--</div></div>
+            <div class="metric"><div class="k">RAM</div><div class="v" id="mRam">--</div></div>
+            <div class="metric"><div class="k">Disco</div><div class="v" id="mDisk">--</div></div>
+            <div class="metric"><div class="k">Temp</div><div class="v" id="mTemp">--</div></div>
+            <div class="metric"><div class="k">Uptime</div><div class="v" id="mUptime">--</div></div>
+            <div class="metric"><div class="k">Load</div><div class="v" id="mLoad">--</div></div>
+          </div>
+          <div class="sub-section">
+            <h3>Discos</h3>
+            <div class="list compact" id="diskList"></div>
+          </div>
+          <div class="sub-section">
+            <h3>Servicios</h3>
+            <div class="grid2" id="serviceGrid"></div>
+          </div>
+        </article>
+      </section>
 
-    <section class="card">
-      <h2>Nextcloud & Servicios Activos</h2>
-      <div class="grid2">
-        <div class="service">
-          <div class="name">Nextcloud</div>
-          <div class="state" id="ncState">Cuota: --</div>
-        </div>
-        <div class="service">
-          <div class="name">Contenedores</div>
-          <div class="state" id="svcState">Activos: --</div>
-        </div>
-        <div class="service">
-          <div class="name">Immich / Media</div>
-          <div class="state">Respaldo y streaming</div>
-        </div>
-        <div class="service">
-          <div class="name">Portainer / VPN</div>
-          <div class="state">Red privada Tailscale</div>
-        </div>
-      </div>
-    </section>
+      <!-- Column 2: Dot / Grokbot Assistant + Gestores -->
+      <section class="col">
+        <article class="card assistant-card">
+          <div class="card-head">
+            <div>
+              <h2>Asistente Diario · Dot / Grokbot</h2>
+              <div class="sub" id="briefGreeting">Buenos días</div>
+            </div>
+            <span class="pill subtle" id="engineBadge">LOCAL</span>
+          </div>
+          <p class="brief-headline" id="briefHeadline">Analizando tu servidor, correos y gestores…</p>
+          <ul class="brief-list" id="briefHighlights"></ul>
+          <div class="alert-list" id="briefAlerts"></div>
 
-    <section class="card">
-      <h2>Correos Prioritarios (Google)</h2>
-      <div class="list" id="mailList">
-        <div class="item"><span>Comité / Tesis DAU</span><span class="tag">Personal</span></div>
-        <div class="item"><span>Avisos CFE / JAPAC</span><span class="tag">Servicios</span></div>
-        <div class="item"><span>Revisiones de código</span><span class="tag">GitHub</span></div>
-      </div>
-    </section>
+          <div class="chips" id="quickChips">
+            <button type="button" class="chip" data-prompt="Resumen del día">Resumen del día</button>
+            <button type="button" class="chip" data-prompt="¿Cómo está el servidor OMV?">Estado OMV</button>
+            <button type="button" class="chip" data-prompt="Resumen de mis correos">Mis correos</button>
+            <button type="button" class="chip" data-prompt="Estado de mis gestores">Gestores</button>
+          </div>
 
-    <section class="card">
-      <h2>Pendientes & Progreso</h2>
-      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="list" id="todoList"></div>
-      <form class="todo-form" id="todoForm">
-        <input id="todoInput" placeholder="Agregar pendiente..." required />
-        <button type="submit">Añadir</button>
-      </form>
-    </section>
+          <div class="chat-log" id="chatLog"></div>
+          <form class="inline-form" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Ej: agrega pendiente revisar SMART, o pregunta algo…" autocomplete="off" required />
+            <button type="submit" class="btn primary">Enviar</button>
+          </form>
+        </article>
 
-    <section class="card">
-      <h2>Calendario Próximo</h2>
-      <div class="list">
-        <div class="item"><span>Revisión de avance y tutoría</span><span class="tag">Hoy</span></div>
-        <div class="item"><span>Bloque de docencia / instalaciones</span><span class="tag">Mañana</span></div>
-      </div>
-    </section>
+        <article class="card">
+          <div class="card-head">
+            <h2>Gestores en Curso</h2>
+            <span class="pill subtle" id="gestoresCount">0</span>
+          </div>
+          <div class="list" id="gestoresList"></div>
+          <form class="inline-form mt-10" id="gestorForm">
+            <input type="text" id="gestorName" placeholder="Nuevo gestor (ej. Backup Fotos)" required />
+            <input type="text" id="gestorOwner" placeholder="Agente / responsable" class="input-sm" />
+            <button type="submit" class="btn">+ Gestor</button>
+          </form>
+        </article>
+      </section>
+
+      <!-- Column 3: Mail + Todos + Reminders -->
+      <section class="col">
+        <article class="card">
+          <div class="card-head">
+            <h2>Correos Recientes</h2>
+            <div class="row-gap">
+              <span class="pill subtle" id="mailBadge">0 sin leer</span>
+              <button class="btn btn-xs" id="refreshMailBtn" type="button">↻</button>
+            </div>
+          </div>
+          <div class="list" id="mailList"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Pendientes</h2>
+            <span class="pill subtle" id="todoPct">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+          <div class="list mt-10" id="todoList"></div>
+          <form class="inline-form mt-10" id="todoForm">
+            <input type="text" id="todoInput" placeholder="Agregar pendiente…" required />
+            <button type="submit" class="btn">+</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Recordatorios</h2>
+            <span class="pill subtle" id="remCount">0</span>
+          </div>
+          <div class="list" id="reminderList"></div>
+          <form class="inline-form mt-10" id="reminderForm">
+            <input type="text" id="remTitle" placeholder="Nuevo recordatorio…" required />
+            <input type="datetime-local" id="remDue" class="input-sm" />
+            <button type="submit" class="btn">+</button>
+          </form>
+        </article>
+      </section>
+    </main>
   </div>
 
   <dialog id="settingsDialog">
-    <form method="dialog" id="settingsForm">
-      <h2 style="margin-bottom:12px;">Configuración local</h2>
-      <div class="field">
-        <label>URL de acceso a OMB</label>
-        <input id="cfgOmbUrl" type="url" required />
-      </div>
-      <div class="field">
-        <label>Endpoint JSON (status.json)</label>
-        <input id="cfgStatusUrl" type="url" required />
-      </div>
-      <div class="field">
-        <label>Token opcional (X-Hub-Token)</label>
-        <input id="cfgToken" type="text" placeholder="Vacío si no usas token" />
-      </div>
-      <div class="actions">
+    <form method="dialog" id="settingsForm" class="dialog-form">
+      <h3>Configuración de OMV Hub</h3>
+      <label>
+        <span>URL del Hub API (recomendado HTTPS via <code>tailscale serve</code>)</span>
+        <input type="url" id="cfgHubUrl" placeholder="https://omv-server.ts.net o http://100.102.68.26:8088" />
+      </label>
+      <label>
+        <span>URL de OpenMediaVault Web UI</span>
+        <input type="url" id="cfgOmbUrl" placeholder="http://100.102.68.26/" />
+      </label>
+      <label>
+        <span>Token API (<code>X-Hub-Token</code>)</span>
+        <input type="password" id="cfgToken" placeholder="Opcional si configuraste HUB_API_TOKEN" />
+      </label>
+      <label>
+        <span>Intervalo de actualización (segundos)</span>
+        <input type="number" id="cfgInterval" min="10" max="600" value="30" />
+      </label>
+      <div class="dialog-actions">
         <button type="submit" class="btn primary">Guardar</button>
-        <button type="button" id="closeSettings">Cancelar</button>
+        <button type="button" class="btn" id="closeSettings">Cancelar</button>
       </div>
     </form>
   </dialog>
 
-  <script>
-    const DEFAULTS = {
-      ombUrl: "http://100.102.68.26/",
-      statusUrl: "http://100.102.68.26:8088/status.json",
-      token: ""
-    };
-
-    function getCfg() {
-      try {
-        return { ...DEFAULTS, ...JSON.parse(localStorage.getItem("omb_hub_cfg") || "{}") };
-      } catch {
-        return { ...DEFAULTS };
-      }
-    }
-
-    function setClock() {
-      const now = new Date();
-      document.getElementById("clock").textContent = now.toLocaleString("es-MX", {
-        weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
-      });
-    }
-
-    async function loadTelemetry() {
-      const cfg = getCfg();
-      document.getElementById("ombLink").href = cfg.ombUrl;
-      const headers = cfg.token ? { "X-Hub-Token": cfg.token } : {};
-      try {
-        const res = await fetch(cfg.statusUrl, { headers, cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const d = await res.json();
-        document.getElementById("mCpu").textContent = d.omb?.cpu ?? "--";
-        document.getElementById("mRam").textContent = d.omb?.ram ?? "--";
-        document.getElementById("mDisk").textContent = d.omb?.disk ?? "--";
-        document.getElementById("ncState").textContent = d.nextcloud?.online ? `En línea · ${d.nextcloud.quotaUsed || "OK"}` : "Sin conexión";
-        document.getElementById("svcState").textContent = `Activos: ${d.servicesActive ?? 0}`;
-        const tsOk = Boolean(d.tailscale?.connected);
-        document.getElementById("tsDot").className = "dot " + (tsOk ? "ok" : "bad");
-        document.getElementById("tsText").textContent = tsOk ? `TS ${d.tailscale?.pingMs ?? ""}ms` : "TS off";
-        document.getElementById("sourceTag").textContent = "EN VIVO";
-      } catch {
-        document.getElementById("tsDot").className = "dot bad";
-        document.getElementById("tsText").textContent = "TS sin enlace";
-        document.getElementById("sourceTag").textContent = "LOCAL / SIN JSON";
-      }
-    }
-
-    function loadTodos() {
-      const saved = JSON.parse(localStorage.getItem("omb_hub_todos") || "null") || [
-        { id: 1, text: "Verificar status.json en 100.102.68.26:8088", done: false },
-        { id: 2, text: "Probar widget de Scriptable en iPhone 16", done: true }
-      ];
-      const list = document.getElementById("todoList");
-      list.innerHTML = "";
-      saved.forEach(item => {
-        const el = document.createElement("div");
-        el.className = "item" + (item.done ? " done" : "");
-        el.innerHTML = `<input type="checkbox" ${item.done ? "checked" : ""} /><span>${item.text}</span>`;
-        el.querySelector("input").addEventListener("change", () => {
-          item.done = !item.done;
-          localStorage.setItem("omb_hub_todos", JSON.stringify(saved));
-          loadTodos();
-        });
-        list.appendChild(el);
-      });
-      const pct = saved.length ? Math.round((saved.filter(x => x.done).length / saved.length) * 100) : 0;
-      document.getElementById("progressBar").style.width = pct + "%";
-    }
-
-    document.getElementById("todoForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("todoInput");
-      const saved = JSON.parse(localStorage.getItem("omb_hub_todos") || "[]");
-      saved.push({ id: Date.now(), text: input.value.trim(), done: false });
-      localStorage.setItem("omb_hub_todos", JSON.stringify(saved));
-      input.value = "";
-      loadTodos();
-    });
-
-    const dialog = document.getElementById("settingsDialog");
-    document.getElementById("openSettings").addEventListener("click", () => {
-      const cfg = getCfg();
-      document.getElementById("cfgOmbUrl").value = cfg.ombUrl;
-      document.getElementById("cfgStatusUrl").value = cfg.statusUrl;
-      document.getElementById("cfgToken").value = cfg.token;
-      dialog.showModal();
-    });
-    document.getElementById("closeSettings").addEventListener("click", () => dialog.close());
-    document.getElementById("settingsForm").addEventListener("submit", () => {
-      localStorage.setItem("omb_hub_cfg", JSON.stringify({
-        ombUrl: document.getElementById("cfgOmbUrl").value.trim(),
-        statusUrl: document.getElementById("cfgStatusUrl").value.trim(),
-        token: document.getElementById("cfgToken").value.trim()
-      }));
-      loadTelemetry();
-    });
-
-    document.getElementById("refreshBtn").addEventListener("click", loadTelemetry);
-
-    setClock();
-    setInterval(setClock, 30000);
-    loadTodos();
-    loadTelemetry();
-  </script>
+  <script src="./assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+services:
+  omv-hub:
+    build: .
+    container_name: omv-hub
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - /proc:/proc:ro
+      - /sys/class/thermal:/sys/class/thermal:ro

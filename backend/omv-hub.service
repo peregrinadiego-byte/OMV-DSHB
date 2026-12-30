@@ -1,0 +1,15 @@
+[Unit]
+Description=OMV-HUB Intelligent Daily Command Center
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/omv-hub
+ExecStart=/usr/bin/python3 -m backend.hub_server
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

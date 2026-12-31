@@ -123,8 +123,16 @@ def main() -> None:
 
     p_watch = sub.add_parser("watch", help="Panel en vivo en terminal")
     p_watch.add_argument("--interval", type=int, default=10)
+    sub.add_parser("widget", help="Abrir el widget flotante GTK3 en el escritorio")
 
     args = parser.parse_args()
+
+    if args.cmd == "widget":
+        import subprocess
+        widget_script = Path(__file__).resolve().parent / "omv-hub-widget.py"
+        subprocess.Popen([sys.executable, str(widget_script)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        print("Widget flotante OMV Hub iniciado.")
+        return
 
     if args.cmd == "config":
         CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
